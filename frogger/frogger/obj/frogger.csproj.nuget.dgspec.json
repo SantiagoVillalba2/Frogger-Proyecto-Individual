@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Juan\\source\\repos\\frogger\\frogger\\frogger.csproj": {}
+    "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Juan\\source\\repos\\frogger\\frogger\\frogger.csproj": {
+    "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Juan\\source\\repos\\frogger\\frogger\\frogger.csproj",
+        "projectUniqueName": "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj",
         "projectName": "frogger",
-        "projectPath": "C:\\Users\\Juan\\source\\repos\\frogger\\frogger\\frogger.csproj",
+        "projectPath": "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj",
         "packagesPath": "C:\\Users\\Juan\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Juan\\source\\repos\\frogger\\frogger\\obj\\",
+        "outputPath": "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Juan\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -46,7 +46,7 @@
           "dependencies": {
             "MonoGame.Content.Builder.Task": {
               "target": "Package",
-              "version": "[3.8.*, )"
+              "version": "[3.8.6.1, )"
             },
             "MonoGame.Framework.Native": {
               "target": "Package",

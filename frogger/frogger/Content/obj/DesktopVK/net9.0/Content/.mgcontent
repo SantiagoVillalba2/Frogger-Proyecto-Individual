@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SourceFileCollection xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Profile>Reach</Profile>
+  <Platform>DesktopVK</Platform>
+  <Config />
+  <SourceFiles>
+    <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Sprites/auto_derecha.png</File>
+    <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Sprites/mapa.png</File>
+    <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Sprites/rana_abajo.png</File>
+    <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Sprites/rana_derecha.png</File>
+    <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Sprites/rana_izquierda.png</File>
+    <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Sprites/rana.png</File>
+  </SourceFiles>
+  <DestFiles>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+  </DestFiles>
+</SourceFileCollection>

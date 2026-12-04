@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net9.0</TargetFramework>
@@ -28,6 +28,11 @@
     <PackageReference Include="MonoGame.Runtime.Windows.Vulkan" Version="3.8.5" />
     <PackageReference Include="MonoGame.Runtime.Mac.Vulkan" Version="3.8.5" />
     <PackageReference Include="MonoGame.Runtime.Linux.Vulkan" Version="3.8.5" />
-    <PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.*" />
+	  <PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.6.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Arbol\" />
+    <Folder Include="BaseDeDatos\" />
+    <Folder Include="Autos\" />
   </ItemGroup>
 </Project>

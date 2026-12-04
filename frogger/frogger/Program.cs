@@ -1,2 +1,3 @@
-﻿using var game = new frogger.Game1();
+﻿using frogger.Jueguito;
+using var game = new Game1();
 game.Run();

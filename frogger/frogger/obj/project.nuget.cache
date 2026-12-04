@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "pqiB/YZ77+8=",
+  "dgSpecHash": "5EapkGJGRZg=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Juan\\source\\repos\\frogger\\frogger\\frogger.csproj",
+  "projectFilePath": "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Juan\\.nuget\\packages\\monogame.content.builder.task\\3.8.6.1\\monogame.content.builder.task.3.8.6.1.nupkg.sha512",
     "C:\\Users\\Juan\\.nuget\\packages\\monogame.framework.native\\3.8.5\\monogame.framework.native.3.8.5.nupkg.sha512",
