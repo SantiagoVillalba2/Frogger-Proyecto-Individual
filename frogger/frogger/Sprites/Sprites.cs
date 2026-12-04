@@ -11,7 +11,7 @@ namespace frogger.Sprites
     public class Sprite
     {
         // Esta es la textura, va a guardar la imagen
-        public Texture2D textura;
+        Texture2D textura;
 
         // Coordenadas de dónde va a estar el sprite, medido con el plano cartesiano (x, y)
         // en píxeles dentro del juego. Es la posición del CENTRO del sprite.
@@ -19,8 +19,8 @@ namespace frogger.Sprites
         public Vector2 posicion { get; set; }
 
         // El tamaño del sprite en píxeles
-        public int ancho { get; set; }
-        public int alto { get; set; }
+        int ancho { get; set; }
+        int alto { get; set; }
 
         public Sprite(Texture2D textura, Vector2 posicion, int ancho, int alto)
         {

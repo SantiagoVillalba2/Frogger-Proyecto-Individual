@@ -10,8 +10,8 @@ namespace frogger.Jueguito
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
 
-        private Mapa mapa;
-        private Rana rana;
+        Mapa mapa;
+        Rana rana;
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);

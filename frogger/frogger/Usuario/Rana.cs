@@ -13,12 +13,12 @@ namespace frogger.Usuario
 {
     internal class Rana
     {
-        private Sprite sprite; // Guarda la imagen, la posición y el tamaño de la rana
+        Sprite sprite; // Guarda la imagen, la posición y el tamaño de la rana
 
-        private Texture2D texturaParado; // Mirando hacia arriba (posición inicial y al saltar arriba)
-        private Texture2D texturaIzquierda;
-        private Texture2D texturaDerecha;
-        private Texture2D texturaAbajo;
+        Texture2D texturaParado; // Mirando hacia arriba (posición inicial y al saltar arriba)
+        Texture2D texturaIzquierda;
+        Texture2D texturaDerecha;
+        Texture2D texturaAbajo;
 
         private KeyboardState teclasAnteriores; // Teclas del cuadro anterior (para detectar CUÁNDO se aprieta)
 
