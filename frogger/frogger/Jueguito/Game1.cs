@@ -1,7 +1,10 @@
-﻿using frogger.Usuario;
+﻿using frogger.Autos;
+using frogger.Usuario;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
+using System.Collections.Generic;
 
 namespace frogger.Jueguito
 {
@@ -12,6 +15,22 @@ namespace frogger.Jueguito
 
         Mapa mapa;
         Rana rana;
+        List<Carril> carriles;
+        Random azar;
+
+
+        // textura mapa
+        Texture2D texturaMapa;
+
+        // texturas de rana
+        Texture2D ranaParada;
+        Texture2D ranaIzquierda;
+        Texture2D ranaDerecha;
+        Texture2D ranaAbajo;
+
+        // texturas de los autos
+        Texture2D autoDerecha;
+        Texture2D autoIzquierda;
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -34,16 +53,34 @@ namespace frogger.Jueguito
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
             // Cargamos el mapa
-            Texture2D texturaMapa = Content.Load<Texture2D>("Sprites/mapa");
+            texturaMapa = Content.Load<Texture2D>("Sprites/mapa");
             mapa = new Mapa(texturaMapa);
 
             // Cargamos las 4 direcciones de la rana
-            Texture2D ranaParada = Content.Load<Texture2D>("Sprites/rana");
-            Texture2D ranaIzquierda = Content.Load<Texture2D>("Sprites/rana_izquierda");
-            Texture2D ranaDerecha = Content.Load<Texture2D>("Sprites/rana_derecha");
-            Texture2D ranaAbajo = Content.Load<Texture2D>("Sprites/rana_abajo");
+            ranaParada = Content.Load<Texture2D>("Sprites/rana");
+            ranaIzquierda = Content.Load<Texture2D>("Sprites/rana_izquierda");
+            ranaDerecha = Content.Load<Texture2D>("Sprites/rana_derecha");
+            ranaAbajo = Content.Load<Texture2D>("Sprites/rana_abajo");
 
             rana = new Rana(ranaParada, ranaIzquierda, ranaDerecha, ranaAbajo);
+
+            // cargamos las direcciones de los autos
+            autoDerecha = Content.Load<Texture2D>("Sprites/auto_derecha");
+            autoIzquierda = Content.Load<Texture2D>("Sprites/auto_izquierda");
+
+            azar = new Random(); // creamos el azar para la separación de los autos
+            carriles = new List<Carril>(); // creamos los carriles
+
+            // lee los datos de cada carril (altura Y, dirección y velocidad) en el mapa y los crea
+            for (int i = 0; i < mapa.CantidadCarriles; i++)
+            {
+                float y = mapa.ObtenerY(i);
+                int direccion = mapa.ObtenerDireccion(i);
+                float velocidad = mapa.ObtenerVelocidad(i);
+
+                carriles.Add(new Carril(autoDerecha, autoIzquierda, y, direccion, velocidad, azar));
+            }
+
         }
 
         protected override void Update(GameTime gameTime)
@@ -55,6 +92,13 @@ namespace frogger.Jueguito
             // Mueve la rana cuando apretás flechas o WASD
             rana.Saltar(teclas);
 
+            // calcula la cantidad de segundos que pasaron desde el cuadro anterior y actualiza cada carril
+            float tiempo = (float)gameTime.ElapsedGameTime.TotalSeconds;
+            foreach (Carril carril in carriles)
+            {
+                carril.Actualizar(tiempo);
+            }
+
             base.Update(gameTime);
         }
 
@@ -64,6 +108,13 @@ namespace frogger.Jueguito
 
             _spriteBatch.Begin();
             mapa.Dibujar(_spriteBatch);
+
+            // dibuja los autos de cada carril
+            foreach (Carril carril in carriles)
+            {
+                carril.Dibujar(_spriteBatch);
+            }
+
             rana.Dibujar(_spriteBatch);
             _spriteBatch.End();
 

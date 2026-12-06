@@ -28,3 +28,4 @@ C:\Users\Juan\Downloads\Frogger-Proyecto-Individual\frogger\frogger\obj\Debug\ne
 C:\Users\Juan\Downloads\Frogger-Proyecto-Individual\frogger\frogger\obj\Debug\net9.0\frogger.pdb
 C:\Users\Juan\Downloads\Frogger-Proyecto-Individual\frogger\frogger\obj\Debug\net9.0\frogger.genruntimeconfig.cache
 C:\Users\Juan\Downloads\Frogger-Proyecto-Individual\frogger\frogger\obj\Debug\net9.0\ref\frogger.dll
+C:\Users\Juan\Downloads\Frogger-Proyecto-Individual\frogger\frogger\bin\Debug\net9.0\Content\Sprites\auto_izquierda.xnb

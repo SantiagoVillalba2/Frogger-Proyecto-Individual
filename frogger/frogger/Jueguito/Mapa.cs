@@ -12,10 +12,40 @@ namespace frogger.Jueguito
     {
         Texture2D textura; // La imagen del mapa
 
+        // Matriz de carriles: posicion Y, dirección (1 derecha, -1 izquierda), velocidad
+        float[,] carriles =
+        {
+            {  55f,      1f,       110f },
+            { 198f,     -1f,       150f },
+            { 363f,      1f,       190f }
+        };
+
         // Textura del mapa
         public Mapa(Texture2D textura)
         {
             this.textura = textura;
+        }
+
+        // Cantidad de carriles (cantidad de filas de la matriz)
+        public int CantidadCarriles
+        {
+            get { return carriles.GetLength(0); }
+        }
+
+        // Altura del carril en la ventana (Próximamente lo del altohud va a ser la franja del puntaje)
+        public float ObtenerY(int carril)
+        {
+            return ValoresConstantes.AltoHud + carriles[carril, 0];
+        }
+
+        public int ObtenerDireccion(int carril)
+        {
+            return (int)carriles[carril, 1];
+        }
+
+        public float ObtenerVelocidad(int carril)
+        {
+            return carriles[carril, 2];
         }
 
         // Dibuja la imagen del mapa estirada para que ocupe toda la zona de juego

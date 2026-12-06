@@ -19,8 +19,8 @@ namespace frogger.Sprites
         public Vector2 posicion { get; set; }
 
         // El tamaño del sprite en píxeles
-        int ancho { get; set; }
-        int alto { get; set; }
+        public int ancho { get; set; }
+        public int alto { get; set; }
 
         public Sprite(Texture2D textura, Vector2 posicion, int ancho, int alto)
         {

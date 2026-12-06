@@ -33,6 +33,5 @@
   <ItemGroup>
     <Folder Include="Arbol\" />
     <Folder Include="BaseDeDatos\" />
-    <Folder Include="Autos\" />
   </ItemGroup>
 </Project>
