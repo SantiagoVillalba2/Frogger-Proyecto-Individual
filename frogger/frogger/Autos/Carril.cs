@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -88,6 +89,18 @@ namespace frogger.Autos
             }
         }
 
+        // revisa si alguno de los autos activos chocó con la rana
+        public bool HayChoque(Rectangle hitboxRana)
+        {
+            foreach (Auto auto in autosActivos)
+            {
+                if (auto.ObtenerHitbox().Intersects(hitboxRana))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
         public void Dibujar(SpriteBatch spriteBatch)
         {
             foreach (Auto auto in autosActivos)

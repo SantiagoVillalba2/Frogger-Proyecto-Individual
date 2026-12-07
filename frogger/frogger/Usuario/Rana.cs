@@ -103,6 +103,21 @@ namespace frogger.Usuario
             sprite.posicion = new Vector2(x, y);
         }
 
+        // coloca la rana abajo en el centro mirando hacia arriba
+        public void Reiniciar()
+        {
+            sprite.posicion = new Vector2(ValoresConstantes.AnchoVentana / 2f, ValoresConstantes.AltoVentana - 38);
+            sprite.CambiarTextura(texturaParado);
+            teclasAnteriores = Keyboard.GetState();
+        }
+
+        // hitbox de 28x28 (por los valores constantes) para detectar choques
+        public Rectangle ObtenerHitbox()
+        {
+            int tamano = ValoresConstantes.HitboxRana;
+            return new Rectangle((int)sprite.posicion.X - tamano / 2, (int)sprite.posicion.Y - tamano / 2, tamano, tamano);
+        }
+
         public void Dibujar(SpriteBatch spriteBatch)
         {
             sprite.Dibujar(spriteBatch);

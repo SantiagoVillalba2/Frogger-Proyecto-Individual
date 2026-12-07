@@ -22,6 +22,9 @@ namespace frogger.Jueguito
         // textura mapa
         Texture2D texturaMapa;
 
+        // vidas
+        int vidas;
+
         // texturas de rana
         Texture2D ranaParada;
         Texture2D ranaIzquierda;
@@ -63,6 +66,7 @@ namespace frogger.Jueguito
             ranaAbajo = Content.Load<Texture2D>("Sprites/rana_abajo");
 
             rana = new Rana(ranaParada, ranaIzquierda, ranaDerecha, ranaAbajo);
+            vidas = ValoresConstantes.VidasIniciales;
 
             // cargamos las direcciones de los autos
             autoDerecha = Content.Load<Texture2D>("Sprites/auto_derecha");
@@ -97,6 +101,27 @@ namespace frogger.Jueguito
             foreach (Carril carril in carriles)
             {
                 carril.Actualizar(tiempo);
+            }
+
+            // agarramos la hitbox de la rana
+            Rectangle hitboxRana = rana.ObtenerHitbox();
+
+            // revisamos si chocó con un auto de algún carril
+            foreach (Carril carril in carriles)
+            {
+                if (carril.HayChoque(hitboxRana))
+                {
+                    vidas--;          // restamos una vida
+                    rana.Reiniciar(); // devolvemos la rana al inicio
+
+                    // por ahora, si se queda sin vidas se reinicia el contador
+                    if (vidas <= 0)
+                    {
+                        vidas = ValoresConstantes.VidasIniciales;
+                    }
+
+                    break; // Salimos del bucle para no restar más de una vida en el mismo choque
+                }
             }
 
             base.Update(gameTime);

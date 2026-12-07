@@ -57,6 +57,14 @@ namespace frogger.Autos
             return sprite.posicion.X + sprite.ancho / 2f < 0;
         }
 
+        // un rectángulo centrado en el auto para detectar choques
+        public Rectangle ObtenerHitbox()
+        {
+            int ancho = ValoresConstantes.HitboxAutoAncho;
+            int alto = ValoresConstantes.HitboxAutoAlto;
+            return new Rectangle((int)sprite.posicion.X - ancho / 2, (int)sprite.posicion.Y - alto / 2, ancho, alto);
+        }
+
         // un draw que dibuja el auto
         public void Dibujar(SpriteBatch spriteBatch)
         {
