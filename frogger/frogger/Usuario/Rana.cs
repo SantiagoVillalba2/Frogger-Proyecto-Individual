@@ -37,6 +37,8 @@ namespace frogger.Usuario
 
             // Creamos el sprite de la rana
             sprite = new Sprite(parado, Vector2.Zero, parado.Width, parado.Height);
+
+            Reiniciar(); // posición inicial
         }
 
 
