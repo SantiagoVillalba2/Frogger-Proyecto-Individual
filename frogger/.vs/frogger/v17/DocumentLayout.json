@@ -7,16 +7,16 @@
       "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\jueguito\\game1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\downloads\\frogger-proyecto-individual\\frogger\\frogger\\jueguito\\mapa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\jueguito\\mapa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\downloads\\frogger-proyecto-individual\\frogger\\frogger\\autos\\auto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\autos\\auto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\downloads\\frogger-proyecto-individual\\frogger\\frogger\\autos\\carril.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\autos\\carril.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\downloads\\frogger-proyecto-individual\\frogger\\frogger\\jueguito\\mapa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\jueguito\\mapa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\downloads\\frogger-proyecto-individual\\frogger\\frogger\\usuario\\rana.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -93,8 +93,7 @@
               "RelativeToolTip": "frogger\\Content\\fuente\\fuente.spritefont",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-12-09T21:48:28.636Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T21:48:28.636Z"
             },
             {
               "$type": "Document",
@@ -106,12 +105,11 @@
               "RelativeToolTip": "frogger\\Jueguito\\Partida.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T21:37:03.895Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T21:37:03.895Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Carril.cs",
               "DocumentMoniker": "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\Autos\\Carril.cs",
               "RelativeDocumentMoniker": "frogger\\Autos\\Carril.cs",
@@ -119,12 +117,11 @@
               "RelativeToolTip": "frogger\\Autos\\Carril.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAFsAAABCAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T23:17:06.634Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-06T23:17:06.634Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Auto.cs",
               "DocumentMoniker": "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\Autos\\Auto.cs",
               "RelativeDocumentMoniker": "frogger\\Autos\\Auto.cs",
@@ -132,8 +129,7 @@
               "RelativeToolTip": "frogger\\Autos\\Auto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAADsAAABCAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T23:16:59.627Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-06T23:16:59.627Z"
             },
             {
               "$type": "Document",
@@ -149,7 +145,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "Mapa.cs",
               "DocumentMoniker": "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\Mapa.cs",
               "RelativeDocumentMoniker": "frogger\\Jueguito\\Mapa.cs",
@@ -168,7 +164,7 @@
               "RelativeDocumentMoniker": "frogger\\Jueguito\\Game1.cs",
               "ToolTip": "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\Game1.cs",
               "RelativeToolTip": "frogger\\Jueguito\\Game1.cs",
-              "ViewState": "AgIAADcAAAAAAAAAAAAUwH0AAAA3AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMAAAABOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T21:18:35.508Z",
               "EditorCaption": ""
@@ -207,8 +203,7 @@
               "RelativeToolTip": "frogger\\Jueguito\\ValoresConstantes.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAA+AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T21:32:47.934Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-04T21:32:47.934Z"
             },
             {
               "$type": "Document",
@@ -232,8 +227,7 @@
               "RelativeToolTip": "frogger\\Usuario\\Rana.cs",
               "ViewState": "AgIAAGUAAAAAAAAAAAAIwCgAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T21:35:19.803Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-04T21:35:19.803Z"
             },
             {
               "$type": "Document",
@@ -269,8 +263,7 @@
               "RelativeToolTip": "frogger\\frogger.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAABOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-12-04T21:12:27.965Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-04T21:12:27.965Z"
             },
             {
               "$type": "Document",

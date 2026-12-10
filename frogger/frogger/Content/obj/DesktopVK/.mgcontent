@@ -4,7 +4,12 @@
   <Platform>DesktopVK</Platform>
   <Config />
   <SourceFiles>
-    <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Fuente/PressStart2P-Regular.ttf</File>
+    <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Botones/boton_inicio.png</File>
+    <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Botones/boton_salida.png</File>
+    <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Botones/espacio_escribir.png</File>
+    <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Botones/fondo_menu.png</File>
+    <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Botones/titulo_juego.png</File>
+    <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/fuente/fuente.spritefont</File>
     <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Sprites/auto_derecha.png</File>
     <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Sprites/auto_izquierda.png</File>
     <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Sprites/mapa.png</File>
@@ -14,6 +19,11 @@
     <File>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Sprites/rana.png</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
