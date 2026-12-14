@@ -57,9 +57,14 @@ namespace frogger.Jueguito
 
         public int ContarCarrilesPasados(float ranaY)
         {
+            // Inicializa el contador de carriles superados en cero
             int pasados = 0;
+
+            // Recorre todos los carriles definidos en la matriz del mapa
             for (int i = 0; i < CantidadCarriles; i++)
             {
+                // Compara el borde inferior de la hitbox de la rana contra el borde superior de los autos del carril
+                // Si la rana quedó completamente por encima de ese carril (Y menor), lo cuenta como pasado
                 if (ranaY + ValoresConstantes.HitboxRana / 2 <= ObtenerY(i) - ValoresConstantes.HitboxAutoAlto / 2)
                 {
                     pasados++;

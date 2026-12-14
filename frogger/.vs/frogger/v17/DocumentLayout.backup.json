@@ -7,16 +7,20 @@
       "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\jueguito\\game1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\arbol\\arbolito.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\arbol\\arbolito.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\jueguito\\mapa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\jueguito\\mapa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\basededatos\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\basededatos\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\basededatos\\guardadodatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\basededatos\\guardadodatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\jueguito\\mapa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\jueguito\\mapa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\arbol\\arbolito.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\arbol\\arbolito.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\jueguito\\valoresconstantes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -33,10 +37,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\basededatos\\estadistica.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\basededatos\\estadistica.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\basededatos\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\basededatos\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\juan\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\arbol\\nodo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -109,20 +109,20 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "GuardadoDatos.cs",
               "DocumentMoniker": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\BaseDeDatos\\GuardadoDatos.cs",
               "RelativeDocumentMoniker": "frogger\\BaseDeDatos\\GuardadoDatos.cs",
-              "ToolTip": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\BaseDeDatos\\GuardadoDatos.cs*",
-              "RelativeToolTip": "frogger\\BaseDeDatos\\GuardadoDatos.cs*",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAowD4AAAAJAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\BaseDeDatos\\GuardadoDatos.cs",
+              "RelativeToolTip": "frogger\\BaseDeDatos\\GuardadoDatos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD4AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-14T00:31:18.852Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "Estadistica.cs",
               "DocumentMoniker": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\BaseDeDatos\\Estadistica.cs",
               "RelativeDocumentMoniker": "frogger\\BaseDeDatos\\Estadistica.cs",
@@ -135,7 +135,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "Partida.cs",
               "DocumentMoniker": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\BaseDeDatos\\Partida.cs",
               "RelativeDocumentMoniker": "frogger\\BaseDeDatos\\Partida.cs",
@@ -148,7 +148,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "Jugador.cs",
               "DocumentMoniker": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\BaseDeDatos\\Jugador.cs",
               "RelativeDocumentMoniker": "frogger\\BaseDeDatos\\Jugador.cs",
@@ -161,7 +161,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 2,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\BaseDeDatos\\AppDbContext.cs",
               "RelativeDocumentMoniker": "frogger\\BaseDeDatos\\AppDbContext.cs",
@@ -187,12 +187,12 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "Arbolito.cs",
               "DocumentMoniker": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Arbol\\Arbolito.cs",
               "RelativeDocumentMoniker": "frogger\\Arbol\\Arbolito.cs",
-              "ToolTip": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Arbol\\Arbolito.cs*",
-              "RelativeToolTip": "frogger\\Arbol\\Arbolito.cs*",
+              "ToolTip": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Arbol\\Arbolito.cs",
+              "RelativeToolTip": "frogger\\Arbol\\Arbolito.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAEIAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-14T00:16:22.715Z",
@@ -212,7 +212,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "Mapa.cs",
               "DocumentMoniker": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\Mapa.cs",
               "RelativeDocumentMoniker": "frogger\\Jueguito\\Mapa.cs",
@@ -229,9 +229,9 @@
               "Title": "Game1.cs",
               "DocumentMoniker": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\Game1.cs",
               "RelativeDocumentMoniker": "frogger\\Jueguito\\Game1.cs",
-              "ToolTip": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\Game1.cs*",
-              "RelativeToolTip": "frogger\\Jueguito\\Game1.cs*",
-              "ViewState": "AgIAAHUBAAAAAAAAAAAqwJMBAAANAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\Game1.cs",
+              "RelativeToolTip": "frogger\\Jueguito\\Game1.cs",
+              "ViewState": "AgIAALgBAAAAAAAAAAAgwJMBAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T21:18:35.508Z",
               "EditorCaption": ""
@@ -262,7 +262,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "ValoresConstantes.cs",
               "DocumentMoniker": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\ValoresConstantes.cs",
               "RelativeDocumentMoniker": "frogger\\Jueguito\\ValoresConstantes.cs",

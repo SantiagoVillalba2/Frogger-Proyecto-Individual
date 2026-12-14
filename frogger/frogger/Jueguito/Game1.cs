@@ -242,12 +242,13 @@ namespace frogger.Jueguito
 
                 // cuántos carriles quedaron detrás de la rana
                 int pasados = mapa.ContarCarrilesPasados(rana.Posicion.Y);
+                // verifica si la rana superó algún carril nuevo que todavía no había sumado puntos en este intento
                 if (pasados > carrilesPasadosNivel)
                 {
-                    int nuevos = pasados - carrilesPasadosNivel; // solo los que todavía no sumaron
+                    int nuevos = pasados - carrilesPasadosNivel; // calcula la diferencia entre los carriles superados ahora y los que ya estaban contabilizados
                     puntaje += nuevos * 100;                     // 100 puntos por carril
-                    carrilesPasados += nuevos;
-                    carrilesPasadosNivel = pasados;
+                    carrilesPasados += nuevos; // acumula los carriles cruzados al total histórico de la partida para las estadísticas
+                    carrilesPasadosNivel = pasados; // actualiza el récord de carriles superados en este nivel para no volver a sumar los mismos
                 }
 
                 // si la rana pasó todos los carriles, reinicia su posición
@@ -342,7 +343,7 @@ namespace frogger.Jueguito
             {
                 if (rectInicio.Contains(mouseActual.Position))
                 {
-                    string nombre = nombreJugador.Trim(); // saca los espacios de las puntas
+                    string nombre = nombreJugador.Trim(); // quita los espacios en blanco al principio y al final del nombre ingresado
 
                     if (nombre == "")
                     {
@@ -350,7 +351,7 @@ namespace frogger.Jueguito
                     }
                     else
                     {
-                            // busca o crea el usuario y devuelve su id
+                            // busca el jugador en la base de datos o lo crea si es nuevo, y guarda su ID
                             idJugador = guardado.GuardarJugador(nombre);
 
                             // Reinicia valores y arranca la partida
@@ -362,10 +363,10 @@ namespace frogger.Jueguito
                             carrilesPasados = 0;
                             carrilesPasadosNivel = 0;
                             segundosJugados = 0;
-                            mensajeError = "";
+                            mensajeError = ""; // limpia cualquier mensaje de error previo en pantalla
                             rana.Reiniciar();
                             CrearCarriles();
-                            partidaEnCurso = true;
+                            partidaEnCurso = true; // marca que hay una partida activa para habilitar el guardado al terminar
                             estado = EstadoJuego.Jugando;
                     }
                 }
@@ -399,20 +400,21 @@ namespace frogger.Jueguito
             if (jugadorEncontrado)
             {
                 string mensaje = "Jugador encontrado";
-                float x = rectCajaTexto.Center.X - fuente.MeasureString(mensaje).X / 2;
-                _spriteBatch.DrawString(fuente, mensaje, new Vector2(x, rectCajaTexto.Y - 22), Color.White);
+                float x = rectCajaTexto.Center.X - fuente.MeasureString(mensaje).X / 2; // calcula la posición horizontal para que el texto quede centrado respecto a la caja de nombre
+                _spriteBatch.DrawString(fuente, mensaje, new Vector2(x, rectCajaTexto.Y - 22), Color.White); // dibuja el mensaje en color blanco por encima de la caja de texto
             }
         }
 
         // guarda puntaje y estadísticas de la partida actual
         void GuardarPartida()
         {
+            // Solo guarda si había una partida activa, evitando guardados duplicados
             if (partidaEnCurso)
             {
-                partidaEnCurso = false; // ya no se vuelve a guardar
-                guardado.GuardarPartida(idJugador, puntaje, saltos, (int)segundosJugados, muertes, carrilesPasados);
+                partidaEnCurso = false; // marca la partida como finalizada para que no se vuelva a guardar
+                guardado.GuardarPartida(idJugador, puntaje, saltos, (int)segundosJugados, muertes, carrilesPasados); // Envía el puntaje y las estadísticas de la partida a la base de datos
                 CargarArbol();   // incluye al jugador si era nuevo
-                BuscarJugador(); // actualiza el mensaje al volver al menú
+                BuscarJugador(); // Vuelve a buscar el nombre escrito para actualizar el aviso en el menú
             }
         }
 
@@ -424,16 +426,17 @@ namespace frogger.Jueguito
             {
                 return;
             }
-
+            // Si el usuario presionó la tecla de borrar
             if (e.Key == Keys.Back)
             {
+                // verifica que haya al menos un carácter escrito para poder borrarlo
                 if (nombreJugador.Length > 0)
                 {
-                    nombreJugador = nombreJugador.Substring(0, nombreJugador.Length - 1);
-                    mensajeError = "";
+                    nombreJugador = nombreJugador.Substring(0, nombreJugador.Length - 1); // Elimina el último carácter de la cadena del nombre
+                    mensajeError = ""; // Borra el mensaje de error si había alguno visible
                 }
             }
-            // solo caracteres que la fuente puede dibujar
+            // revisa que no supere el largo máximo y que la fuente tenga dibujado ese carácter
             else if (nombreJugador.Length < ValoresConstantes.LargoMaximo && fuente.Characters.Contains(e.Character))
             {
                 nombreJugador += e.Character;
@@ -446,15 +449,16 @@ namespace frogger.Jueguito
         // arma el árbol con los jugadores de la base
         void CargarArbol()
         {
-                arbol = new Arbolito(); // se arma de cero para no repetir jugadores
+            arbol = new Arbolito(); // se arma de cero para no repetir jugadores
 
-                foreach (Jugador jugador in guardado.CargarJugadores())
-                {
+            // Trae la lista completa de jugadores desde la base de datos e inserta cada uno en el árbol
+           foreach (Jugador jugador in guardado.CargarJugadores())
+           {
                     arbol.Insertar(jugador);
-                }
+           }
         }
 
-        // busca en el árbol el nombre que está escrito
+        // Busca en el árbol binario el nombre ingresado sin espacios y guarda true si existe o false si no
         void BuscarJugador()
         {
             jugadorEncontrado = arbol.Buscar(nombreJugador.Trim()) != null;
