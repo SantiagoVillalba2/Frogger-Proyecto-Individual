@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace frogger.Jueguito
 {
-    // Todos los números fijos del juego en un solo lugar.
+    // variables constantes para no hacer mucho choclo
     internal class ValoresConstantes
     {
         // mapa

@@ -35,20 +35,19 @@ namespace frogger.Usuario
             texturaDerecha = derecha;
             texturaAbajo = abajo;
 
-            // Creamos el sprite de la rana
+            // sprite rana
             sprite = new Sprite(parado, Vector2.Zero, parado.Width, parado.Height);
 
             Reiniciar(); // posición inicial
         }
 
 
-        // Hace saltar a la rana según la tecla que se apretó.
-        // Devuelve true si la rana saltó, false si no.
+        // hace saltar a la rana
         public bool Saltar(KeyboardState teclas)
         {
             Vector2 direccion = Vector2.Zero;
 
-            // Usamos else if así solo detecta una sola dirección por salto
+            // solo una dirección por salto
             
             if (SeApreto(teclas, Keys.Left, Keys.A))
             {
@@ -79,7 +78,7 @@ namespace frogger.Usuario
                 return false;
             }
 
-            // esto es el salto, se mueve usando el valor constante de cuánto salta la rana hacia la dirección elegida
+            // salto, se mueve con el valor de cuánto salta la rana
             Vector2 posicionVieja = sprite.posicion;
             sprite.posicion += direccion * ValoresConstantes.TamanoSalto;
             LimitarAPantalla();
@@ -88,7 +87,7 @@ namespace frogger.Usuario
             return sprite.posicion != posicionVieja;
         }
 
-        // Esto es para que cuando mantengas la tecla apretada sea solo para un salto
+        // cuando mantenés apretado, solo detecta 1 salto
         private bool SeApreto(KeyboardState teclas, Keys tecla1, Keys tecla2)
         {
             bool primera = teclas.IsKeyDown(tecla1) && teclasAnteriores.IsKeyUp(tecla1);

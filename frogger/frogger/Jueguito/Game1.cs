@@ -224,11 +224,10 @@ namespace frogger.Jueguito
                 {
                     if (carril.HayChoque(hitboxRana))
                     {
-                        vidas--;          // restamos una vida
-                        muertes++;        // contamos la muerte para las estadísticas
-                        rana.Reiniciar(); // devolvemos la rana al inicio
+                        vidas--;
+                        muertes++;
+                        rana.Reiniciar();
 
-                        // sin vidas: termina la partida y se guarda
                         if (vidas <= 0)
                         {
                             estado = EstadoJuego.Menu;
@@ -240,21 +239,20 @@ namespace frogger.Jueguito
                     }
                 }
 
-                // cuántos carriles quedaron detrás de la rana
                 int pasados = mapa.ContarCarrilesPasados(rana.Posicion.Y);
                 // verifica si la rana superó algún carril nuevo que todavía no había sumado puntos en este intento
                 if (pasados > carrilesPasadosNivel)
                 {
-                    int nuevos = pasados - carrilesPasadosNivel; // calcula la diferencia entre los carriles superados ahora y los que ya estaban contabilizados
-                    puntaje += nuevos * 100;                     // 100 puntos por carril
-                    carrilesPasados += nuevos; // acumula los carriles cruzados al total histórico de la partida para las estadísticas
-                    carrilesPasadosNivel = pasados; // actualiza el récord de carriles superados en este nivel para no volver a sumar los mismos
+                    int nuevos = pasados - carrilesPasadosNivel;
+                    puntaje += nuevos * 100;
+                    carrilesPasados += nuevos;
+                    carrilesPasadosNivel = pasados;
                 }
 
                 // si la rana pasó todos los carriles, reinicia su posición
                 if (rana.Posicion.Y <= ValoresConstantes.YMeta)
                 {
-                    carrilesPasadosNivel = 0; // nuevo nivel, los carriles vuelven a sumar
+                    carrilesPasadosNivel = 0;
                     rana.Reiniciar();
                     if (nivel < ValoresConstantes.EtapaMaxima)
                     {
@@ -303,30 +301,25 @@ namespace frogger.Jueguito
 
         void DibujarHud()
         {
-            // Dibuja la franja negra en la parte superior
+            // dibuja la franja negra en la parte superior
             _spriteBatch.Draw(pixel, new Rectangle(0, 0, ValoresConstantes.AnchoVentana, ValoresConstantes.AltoHud), Color.Black);
 
-            // escribe las vidas y los niveles
             _spriteBatch.DrawString(fuente, "Vidas: " + vidas + "     Nivel: " + nivel + "/" + ValoresConstantes.EtapaMaxima, new Vector2(15, 9), Color.White);
         }
 
         void CrearCarriles()
         {
             carriles = new List<Carril>();  // hace que la lista anterior pase a estar vacía para crear carriles nuevos
-            // Calcula el aumento de velocidad según el nivel:
-            // Nivel 1: 1 + 0.5 * 0 = 1.0 (velocidad normal)
-            // Nivel 2: 1 + 0.5 * 1 = 1.5 (50% más rápido)
-            // Nivel 3: 1 + 0.5 * 2 = 2.0 (100% más rápido)
+            // sube la velocidad un 50% más rápido
             float multiplicador = 1f + 0.5f * (nivel - 1);
 
             // recorre cada fila de la matriz de carriles
             for (int i = 0; i < mapa.CantidadCarriles; i++)
             {
-                float y = mapa.ObtenerY(i); // lee la altura del carril
-                int direccion = mapa.ObtenerDireccion(i); // lee si va a la derecha o a la izquierda
-                float velocidad = mapa.ObtenerVelocidad(i) * multiplicador; // multiplica la velocidad base por el nivel.
+                float y = mapa.ObtenerY(i);
+                int direccion = mapa.ObtenerDireccion(i);
+                float velocidad = mapa.ObtenerVelocidad(i) * multiplicador;
 
-                // crea el carril con esos datos y lo guarda en la lista.
                 carriles.Add(new Carril(autoDerecha, autoIzquierda, y, direccion, velocidad, azar));
             }
         }
@@ -336,25 +329,25 @@ namespace frogger.Jueguito
         {
             MouseState mouseActual = Mouse.GetState();
 
-            // detecta un clic izquierdo nuevo (apretado ahora y suelto en el frame anterior)
+            // detecta el click solo 1 vez
             bool clicIzquierdo = mouseActual.LeftButton == ButtonState.Pressed && mouse.LeftButton == ButtonState.Released;
 
             if (clicIzquierdo)
             {
                 if (rectInicio.Contains(mouseActual.Position))
                 {
-                    string nombre = nombreJugador.Trim(); // quita los espacios en blanco al principio y al final del nombre ingresado
+                    string nombre = nombreJugador.Trim(); // uso trim para dejar el nombre en "limpio"
 
                     if (nombre == "")
                     {
-                        mensajeError = "Escribi un nombre"; // no deja jugar sin nombre
+                        mensajeError = "Escribi un nombre";
                     }
                     else
                     {
-                            // busca el jugador en la base de datos o lo crea si es nuevo, y guarda su ID
+                            // crea el jugador si no existía
                             idJugador = guardado.GuardarJugador(nombre);
 
-                            // Reinicia valores y arranca la partida
+                            // reinicia valores y arranca la partida
                             vidas = ValoresConstantes.VidasIniciales;
                             nivel = 1;
                             puntaje = 0;
@@ -363,10 +356,10 @@ namespace frogger.Jueguito
                             carrilesPasados = 0;
                             carrilesPasadosNivel = 0;
                             segundosJugados = 0;
-                            mensajeError = ""; // limpia cualquier mensaje de error previo en pantalla
+                            mensajeError = "";
                             rana.Reiniciar();
                             CrearCarriles();
-                            partidaEnCurso = true; // marca que hay una partida activa para habilitar el guardado al terminar
+                            partidaEnCurso = true; // habilita el guardado
                             estado = EstadoJuego.Jugando;
                     }
                 }
@@ -381,10 +374,8 @@ namespace frogger.Jueguito
 
         void DibujarMenu()
         {
-            // fondo negro del menú ocupando toda la ventana
             _spriteBatch.Draw(texturaFondoMenu, new Rectangle(0, 0, ValoresConstantes.AnchoVentana, ValoresConstantes.AltoVentana), Color.White);
 
-            // título "FROGGER"
             _spriteBatch.Draw(texturaTitulo, rectTitulo, Color.White);
 
             // caja para escribir el nombre
@@ -396,25 +387,25 @@ namespace frogger.Jueguito
 
             // muestra los errores debajo de la caja del nombre
             _spriteBatch.DrawString(fuente, mensajeError, new Vector2(rectCajaTexto.X, 228), Color.Red);
-            // mensaje blanco, centrado justo arriba de la caja del nombre
+            // mensaje arriba de la caja blanca
             if (jugadorEncontrado)
             {
                 string mensaje = "Jugador encontrado";
-                float x = rectCajaTexto.Center.X - fuente.MeasureString(mensaje).X / 2; // calcula la posición horizontal para que el texto quede centrado respecto a la caja de nombre
-                _spriteBatch.DrawString(fuente, mensaje, new Vector2(x, rectCajaTexto.Y - 22), Color.White); // dibuja el mensaje en color blanco por encima de la caja de texto
+                float x = rectCajaTexto.Center.X - fuente.MeasureString(mensaje).X / 2; // texto centrado
+                _spriteBatch.DrawString(fuente, mensaje, new Vector2(x, rectCajaTexto.Y - 22), Color.White); // dibuja un mensaje en color blanco por encima de la caja de texto
             }
         }
 
         // guarda puntaje y estadísticas de la partida actual
         void GuardarPartida()
         {
-            // Solo guarda si había una partida activa, evitando guardados duplicados
+            // guarda cuando hay partida
             if (partidaEnCurso)
             {
-                partidaEnCurso = false; // marca la partida como finalizada para que no se vuelva a guardar
-                guardado.GuardarPartida(idJugador, puntaje, saltos, (int)segundosJugados, muertes, carrilesPasados); // Envía el puntaje y las estadísticas de la partida a la base de datos
+                partidaEnCurso = false; // termina la partida, no se vuelve a guardar
+                guardado.GuardarPartida(idJugador, puntaje, saltos, (int)segundosJugados, muertes, carrilesPasados); // Envía las cosas de la partida a la base de datos
                 CargarArbol();   // incluye al jugador si era nuevo
-                BuscarJugador(); // Vuelve a buscar el nombre escrito para actualizar el aviso en el menú
+                BuscarJugador(); // actualiza el aviso de jugador encontrado
             }
         }
 
@@ -426,14 +417,14 @@ namespace frogger.Jueguito
             {
                 return;
             }
-            // Si el usuario presionó la tecla de borrar
+            
             if (e.Key == Keys.Back)
             {
-                // verifica que haya al menos un carácter escrito para poder borrarlo
+                
                 if (nombreJugador.Length > 0)
                 {
-                    nombreJugador = nombreJugador.Substring(0, nombreJugador.Length - 1); // Elimina el último carácter de la cadena del nombre
-                    mensajeError = ""; // Borra el mensaje de error si había alguno visible
+                    nombreJugador = nombreJugador.Substring(0, nombreJugador.Length - 1); // uso substring para borrar el último caracter
+                    mensajeError = "";
                 }
             }
             // revisa que no supere el largo máximo y que la fuente tenga dibujado ese carácter
@@ -443,7 +434,7 @@ namespace frogger.Jueguito
                 mensajeError = "";
             }
 
-            BuscarJugador(); // busca cada vez que se escribe o borra
+            BuscarJugador(); // para indicar si el jugador existe
         }
 
         // arma el árbol con los jugadores de la base
@@ -451,14 +442,14 @@ namespace frogger.Jueguito
         {
             arbol = new Arbolito(); // se arma de cero para no repetir jugadores
 
-            // Trae la lista completa de jugadores desde la base de datos e inserta cada uno en el árbol
+            // trae la lista de jugadores para insertarlo en el árbol
            foreach (Jugador jugador in guardado.CargarJugadores())
            {
                     arbol.Insertar(jugador);
            }
         }
 
-        // Busca en el árbol binario el nombre ingresado sin espacios y guarda true si existe o false si no
+        // busca si el nombre existe
         void BuscarJugador()
         {
             jugadorEncontrado = arbol.Buscar(nombreJugador.Trim()) != null;

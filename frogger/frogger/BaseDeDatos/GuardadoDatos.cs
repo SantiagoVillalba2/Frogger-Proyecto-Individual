@@ -13,10 +13,10 @@ namespace frogger.BaseDeDatos
         {
             using var db = new AppDbContext();
 
-            // Busca el primer jugador y que su nombre coincida exactamente con el ingresado
+            // busca el primer jugador y que su nombre coincida
             Jugador jugador = db.jugadores.FirstOrDefault(j => j.nombre == nombre);
 
-            // Si no encontró ningún registro con ese nombre, crea un jugador nuevo
+            // crea un jugador nuevo
             if (jugador == null)
             {
                 jugador = new Jugador();
@@ -24,7 +24,7 @@ namespace frogger.BaseDeDatos
                 db.jugadores.Add(jugador);
                 db.SaveChanges();
             }
-            // Devuelve el ID del jugador (ya sea el que existía o el recién creado)
+
             return jugador.id_j;
         }
 
@@ -37,10 +37,10 @@ namespace frogger.BaseDeDatos
             partidaNueva.puntaje = puntaje;
             db.partida.Add(partidaNueva);
 
-            // Busca si el jugador ya tiene una fila de estadísticas acumuladas
+            // busca si el jugador ya tiene estadísticas
             Estadistica estadistica = db.estadisticas.FirstOrDefault(e => e.id_jugador == idJugador);
 
-            // Si es la primera vez que juega, inicializa su fila de estadísticas en cero
+            // primera vez que juega, arranca todo de 0
             if (estadistica == null)
             {
                 estadistica = new Estadistica();
@@ -51,7 +51,7 @@ namespace frogger.BaseDeDatos
                 estadistica.carriles_pasados = 0;
                 db.estadisticas.Add(estadistica);
             }
-            // suma cada estadística al total histórico
+            // suma cada estadística al total
             estadistica.saltos += saltos;
             estadistica.tiempo_jugado += segundos;
             estadistica.muertes += muertes;
@@ -65,8 +65,8 @@ namespace frogger.BaseDeDatos
         {
             using var db = new AppDbContext();
 
-            // Devuelve todos los registros de la tabla jugadores ordenados por ID ascendente en forma de lista
-            return db.jugadores.OrderBy(j => j.id_j).ToList(); // en orden de registro
+            // registros de la tabla, ordenados por id
+            return db.jugadores.OrderBy(j => j.id_j).ToList();
         }
     }
 }
