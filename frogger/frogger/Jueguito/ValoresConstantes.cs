@@ -25,6 +25,9 @@ namespace frogger.Jueguito
         public const int HitboxAutoAlto = 30;
         public const int EtapaMaxima = 3; // niveles del juego
 
+        //Largo nombre
+        public const int LargoMaximo = 14;
+
         
         
 

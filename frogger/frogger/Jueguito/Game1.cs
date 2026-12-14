@@ -1,10 +1,13 @@
 ﻿using frogger.Autos;
+using frogger.BaseDeDatos;
 using frogger.Usuario;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
+using frogger.BaseDeDatos;
+using frogger.Arbol;
 
 namespace frogger.Jueguito
 {
@@ -49,6 +52,26 @@ namespace frogger.Jueguito
         string nombreJugador = "";
         string mensajeError = "";
 
+        // base de datos
+        GuardadoDatos guardado = new GuardadoDatos(); // objeto que guarda en la base
+        int idJugador;                  // id del usuario que está jugando
+
+        // teclado
+        KeyboardState teclasAnteriores; // teclas del cuadro anterior, para detectar un solo toque
+
+        // Arbol 
+        Arbolito arbol = new Arbolito();      // árbol con los jugadores
+        bool jugadorEncontrado = false; // controla si se muestra el mensaje
+
+        // datos de la partida actual
+        bool partidaEnCurso;            // evita guardar dos veces la misma partida
+        int puntaje;
+        int saltos;
+        int muertes;
+        int carrilesPasados;            // total de la partida
+        int carrilesPasadosNivel;       // los del cruce actual, para no sumar dos veces
+        double segundosJugados;
+
         // textura mapa
         Texture2D texturaMapa;
 
@@ -84,6 +107,7 @@ namespace frogger.Jueguito
             _graphics.PreferredBackBufferHeight = ValoresConstantes.AltoVentana;
             _graphics.ApplyChanges();
             Window.Title = "Frogger";
+            Window.TextInput += EscribirNombre;
 
             base.Initialize();
         }
@@ -145,14 +169,22 @@ namespace frogger.Jueguito
             pixel = new Texture2D(GraphicsDevice, 1, 1);
             pixel.SetData(new Color[] { Color.White });
 
+            CargarArbol(); // árbol inicial
+
         }
 
         protected override void Update(GameTime gameTime)
         {
-            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
-                Exit();
-
             KeyboardState teclas = Keyboard.GetState();
+            // true solo en el momento en que se aprieta Escape
+            bool escape = teclas.IsKeyDown(Keys.Escape) && teclasAnteriores.IsKeyUp(Keys.Escape);
+            teclasAnteriores = teclas; // se guardan para el próximo cuadro
+
+            // Escape cierra el juego solo si estás en el menú
+            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || (escape && estado == EstadoJuego.Menu))
+            {
+                Exit();
+            }
 
             if (estado == EstadoJuego.Menu)
             {
@@ -160,14 +192,22 @@ namespace frogger.Jueguito
             }
             else if (estado == EstadoJuego.Jugando)
             {
-                // Si apretás Escape volvés al menú
-                if (teclas.IsKeyDown(Keys.Escape))
+                // Escape durante la partida: vuelve al menú y guarda
+                if (escape)
                 {
                     estado = EstadoJuego.Menu;
+                    GuardarPartida();
                     return;
                 }
-                // Mueve la rana cuando apretás flechas o WASD
-                rana.Saltar(teclas);
+
+                // suma el tiempo que pasó desde el cuadro anterior
+                segundosJugados += gameTime.ElapsedGameTime.TotalSeconds;
+
+                // Saltar devuelve true solo si la rana se movió
+                if (rana.Saltar(teclas))
+                {
+                    saltos++;
+                }
 
                 // calcula la cantidad de segundos que pasaron desde el cuadro anterior y actualiza cada carril
                 float tiempo = (float)gameTime.ElapsedGameTime.TotalSeconds;
@@ -185,21 +225,35 @@ namespace frogger.Jueguito
                     if (carril.HayChoque(hitboxRana))
                     {
                         vidas--;          // restamos una vida
+                        muertes++;        // contamos la muerte para las estadísticas
                         rana.Reiniciar(); // devolvemos la rana al inicio
 
-                        // por ahora, si se queda sin vidas se reinicia el contador
+                        // sin vidas: termina la partida y se guarda
                         if (vidas <= 0)
                         {
-                            estado = EstadoJuego.Menu; // Ahora vuelve al menú
+                            estado = EstadoJuego.Menu;
+                            GuardarPartida();
+                            return;
                         }
 
                         break; // Salimos del bucle para no restar más de una vida en el mismo choque
                     }
                 }
 
+                // cuántos carriles quedaron detrás de la rana
+                int pasados = mapa.ContarCarrilesPasados(rana.Posicion.Y);
+                if (pasados > carrilesPasadosNivel)
+                {
+                    int nuevos = pasados - carrilesPasadosNivel; // solo los que todavía no sumaron
+                    puntaje += nuevos * 100;                     // 100 puntos por carril
+                    carrilesPasados += nuevos;
+                    carrilesPasadosNivel = pasados;
+                }
+
                 // si la rana pasó todos los carriles, reinicia su posición
                 if (rana.Posicion.Y <= ValoresConstantes.YMeta)
                 {
+                    carrilesPasadosNivel = 0; // nuevo nivel, los carriles vuelven a sumar
                     rana.Reiniciar();
                     if (nivel < ValoresConstantes.EtapaMaxima)
                     {
@@ -288,12 +342,32 @@ namespace frogger.Jueguito
             {
                 if (rectInicio.Contains(mouseActual.Position))
                 {
-                        // Reinicia valores y arranca la partida
-                        vidas = ValoresConstantes.VidasIniciales;
-                        nivel = 1;
-                        rana.Reiniciar();
-                        CrearCarriles();
-                        estado = EstadoJuego.Jugando;
+                    string nombre = nombreJugador.Trim(); // saca los espacios de las puntas
+
+                    if (nombre == "")
+                    {
+                        mensajeError = "Escribi un nombre"; // no deja jugar sin nombre
+                    }
+                    else
+                    {
+                            // busca o crea el usuario y devuelve su id
+                            idJugador = guardado.GuardarJugador(nombre);
+
+                            // Reinicia valores y arranca la partida
+                            vidas = ValoresConstantes.VidasIniciales;
+                            nivel = 1;
+                            puntaje = 0;
+                            saltos = 0;
+                            muertes = 0;
+                            carrilesPasados = 0;
+                            carrilesPasadosNivel = 0;
+                            segundosJugados = 0;
+                            mensajeError = "";
+                            rana.Reiniciar();
+                            CrearCarriles();
+                            partidaEnCurso = true;
+                            estado = EstadoJuego.Jugando;
+                    }
                 }
                 else if (rectSalir.Contains(mouseActual.Position))
                 {
@@ -312,12 +386,78 @@ namespace frogger.Jueguito
             // título "FROGGER"
             _spriteBatch.Draw(texturaTitulo, rectTitulo, Color.White);
 
-            // caja para escribir el nombre (todavía no sé hacer esta parte)
+            // caja para escribir el nombre
             _spriteBatch.Draw(texturaCajaTexto, rectCajaTexto, Color.White);
             _spriteBatch.DrawString(fuente, nombreJugador + "_", new Vector2(rectCajaTexto.X + 12, rectCajaTexto.Y + 9), Color.Black);
 
             _spriteBatch.Draw(botonInicio, rectInicio, Color.White);
             _spriteBatch.Draw(botonSalir, rectSalir, Color.White);
+
+            // muestra los errores debajo de la caja del nombre
+            _spriteBatch.DrawString(fuente, mensajeError, new Vector2(rectCajaTexto.X, 228), Color.Red);
+            // mensaje blanco, centrado justo arriba de la caja del nombre
+            if (jugadorEncontrado)
+            {
+                string mensaje = "Jugador encontrado";
+                float x = rectCajaTexto.Center.X - fuente.MeasureString(mensaje).X / 2;
+                _spriteBatch.DrawString(fuente, mensaje, new Vector2(x, rectCajaTexto.Y - 22), Color.White);
+            }
+        }
+
+        // guarda puntaje y estadísticas de la partida actual
+        void GuardarPartida()
+        {
+            if (partidaEnCurso)
+            {
+                partidaEnCurso = false; // ya no se vuelve a guardar
+                guardado.GuardarPartida(idJugador, puntaje, saltos, (int)segundosJugados, muertes, carrilesPasados);
+                CargarArbol();   // incluye al jugador si era nuevo
+                BuscarJugador(); // actualiza el mensaje al volver al menú
+            }
+        }
+
+
+        void EscribirNombre(object sender, TextInputEventArgs e)
+        {
+            // ignora cualquier tecla escrita si el juego no está en la pantalla del menú
+            if (estado != EstadoJuego.Menu)
+            {
+                return;
+            }
+
+            if (e.Key == Keys.Back)
+            {
+                if (nombreJugador.Length > 0)
+                {
+                    nombreJugador = nombreJugador.Substring(0, nombreJugador.Length - 1);
+                    mensajeError = "";
+                }
+            }
+            // solo caracteres que la fuente puede dibujar
+            else if (nombreJugador.Length < ValoresConstantes.LargoMaximo && fuente.Characters.Contains(e.Character))
+            {
+                nombreJugador += e.Character;
+                mensajeError = "";
+            }
+
+            BuscarJugador(); // busca cada vez que se escribe o borra
+        }
+
+        // arma el árbol con los jugadores de la base
+        void CargarArbol()
+        {
+                arbol = new Arbolito(); // se arma de cero para no repetir jugadores
+
+                foreach (Jugador jugador in guardado.CargarJugadores())
+                {
+                    arbol.Insertar(jugador);
+                }
+        }
+
+        // busca en el árbol el nombre que está escrito
+        void BuscarJugador()
+        {
+            jugadorEncontrado = arbol.Buscar(nombreJugador.Trim()) != null;
         }
     }
 }

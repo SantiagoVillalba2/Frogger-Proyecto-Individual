@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/Sprites/auto_izquierda.png</SourceFile>
-  <SourceTime>2026-12-04T18:51:12.3258136-03:00</SourceTime>
-  <DestFile>C:/Users/Juan/Downloads/Frogger-Proyecto-Individual/frogger/frogger/Content/bin/DesktopVK/Content/Sprites/auto_izquierda.xnb</DestFile>
-  <DestTime>2026-12-06T20:47:06.075435-03:00</DestTime>
+  <SourceFile>C:/Users/Juan/Desktop/Frogger-Proyecto-Individual/frogger/frogger/Content/Sprites/auto_izquierda.png</SourceFile>
+  <SourceTime>2026-12-13T21:10:31.7960658-03:00</SourceTime>
+  <DestFile>C:/Users/Juan/Desktop/Frogger-Proyecto-Individual/frogger/frogger/Content/bin/DesktopVK/Content/Sprites/auto_izquierda.xnb</DestFile>
+  <DestTime>2026-12-13T21:30:29.6333801-03:00</DestTime>
   <Importer>TextureImporter</Importer>
   <ImporterTime>2026-11-03T21:14:02-03:00</ImporterTime>
   <Processor>TextureProcessor</Processor>

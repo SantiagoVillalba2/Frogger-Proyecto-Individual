@@ -54,5 +54,18 @@ namespace frogger.Jueguito
             Rectangle destino = new Rectangle(0, ValoresConstantes.AltoHud, ValoresConstantes.AnchoVentana, ValoresConstantes.AltoMapa);
             spriteBatch.Draw(textura, destino, Color.White);
         }
+
+        public int ContarCarrilesPasados(float ranaY)
+        {
+            int pasados = 0;
+            for (int i = 0; i < CantidadCarriles; i++)
+            {
+                if (ranaY + ValoresConstantes.HitboxRana / 2 <= ObtenerY(i) - ValoresConstantes.HitboxAutoAlto / 2)
+                {
+                    pasados++;
+                }
+            }
+            return pasados;
+        }
     }
 }

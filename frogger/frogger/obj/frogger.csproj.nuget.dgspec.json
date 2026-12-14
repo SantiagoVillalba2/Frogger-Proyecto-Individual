@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj": {}
+    "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj": {
+    "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj",
+        "projectUniqueName": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj",
         "projectName": "frogger",
-        "projectPath": "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj",
+        "projectPath": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj",
         "packagesPath": "C:\\Users\\Juan\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Juan\\Downloads\\Frogger-Proyecto-Individual\\frogger\\frogger\\obj\\",
+        "outputPath": "C:\\Users\\Juan\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Juan\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -44,6 +44,10 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "dependencies": {
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.11, )"
+            },
             "MonoGame.Content.Builder.Task": {
               "target": "Package",
               "version": "[3.8.6.1, )"
@@ -63,6 +67,10 @@
             "MonoGame.Runtime.Windows.Vulkan": {
               "target": "Package",
               "version": "[3.8.5, )"
+            },
+            "Pomelo.EntityFrameworkCore.MySql": {
+              "target": "Package",
+              "version": "[8.0.2, )"
             }
           },
           "imports": [
