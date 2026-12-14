@@ -68,5 +68,12 @@ namespace frogger.BaseDeDatos
             // registros de la tabla, ordenados por id
             return db.jugadores.OrderBy(j => j.id_j).ToList();
         }
+
+        // partidas sin ordenar
+        public List<Partida> CargarPartidas()
+        {
+            using var db = new AppDbContext();
+            return db.partida.ToList();
+        }
     }
 }

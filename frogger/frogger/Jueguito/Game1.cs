@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using frogger.BaseDeDatos;
 using frogger.Arbol;
+using frogger.Ordenamiento;
 
 namespace frogger.Jueguito
 {
@@ -62,6 +63,10 @@ namespace frogger.Jueguito
         // Arbol 
         Arbolito arbol = new Arbolito();      // árbol con los jugadores
         bool jugadorEncontrado = false; // controla si se muestra el mensaje
+
+        // Ordenamientos
+        OrdenamientoSeleccion ordenamiento = new OrdenamientoSeleccion();
+        List<string> mejores = new List<string>(); // 5 mejores partidas
 
         // datos de la partida actual
         bool partidaEnCurso;            // evita guardar dos veces la misma partida
@@ -170,6 +175,7 @@ namespace frogger.Jueguito
             pixel.SetData(new Color[] { Color.White });
 
             CargarArbol(); // árbol inicial
+            CargarMejores(); // las mejores partidas
 
         }
 
@@ -385,6 +391,17 @@ namespace frogger.Jueguito
             _spriteBatch.Draw(botonInicio, rectInicio, Color.White);
             _spriteBatch.Draw(botonSalir, rectSalir, Color.White);
 
+            // titulo abajo del boton salir
+            string titulo = "Mejores partidas";
+            float xTituloMejores = rectSalir.Center.X - fuente.MeasureString(titulo).X / 2;
+            _spriteBatch.DrawString(fuente, titulo, new Vector2(xTituloMejores, rectSalir.Bottom + 12), Color.Yellow);
+
+            //cada partida en un renglón, 18 píxeles más abajo que el anterior
+            for(int i = 0; i < mejores.Count; i++)
+            {
+                float x = rectSalir.Center.X - fuente.MeasureString(mejores[i]).X / 2;
+                _spriteBatch.DrawString(fuente, mejores[i], new Vector2(x, rectSalir.Bottom + 32 + i * 18), Color.White);
+            }
             // muestra los errores debajo de la caja del nombre
             _spriteBatch.DrawString(fuente, mensajeError, new Vector2(rectCajaTexto.X, 228), Color.Red);
             // mensaje arriba de la caja blanca
@@ -405,11 +422,37 @@ namespace frogger.Jueguito
                 partidaEnCurso = false; // termina la partida, no se vuelve a guardar
                 guardado.GuardarPartida(idJugador, puntaje, saltos, (int)segundosJugados, muertes, carrilesPasados); // Envía las cosas de la partida a la base de datos
                 CargarArbol();   // incluye al jugador si era nuevo
+                CargarMejores(); // 5 mejores
                 BuscarJugador(); // actualiza el aviso de jugador encontrado
+
             }
         }
 
+        void CargarMejores()
+        {
+            List<Partida> partidas = guardado.CargarPartidas();
+            List<Jugador> jugadores = guardado.CargarJugadores();
 
+            ordenamiento.Ordenar(partidas); // ordenamiento por selección
+
+            mejores.Clear(); // borra la lista anterior
+
+            for(int i = 0; i < partidas.Count && i < 5; i++)
+            {
+                string nombre = "";
+
+                // busca el nombre del jugador de esa partida
+                foreach(Jugador jugador in jugadores)
+                {
+                    if(jugador.id_j == partidas[i].id_jugador)
+                    {
+                        nombre = jugador.nombre;
+                    }
+                }
+
+                mejores.Add((i + 1) + "." + nombre + " - " + partidas[i].puntaje);
+            }
+        }
         void EscribirNombre(object sender, TextInputEventArgs e)
         {
             // ignora cualquier tecla escrita si el juego no está en la pantalla del menú
