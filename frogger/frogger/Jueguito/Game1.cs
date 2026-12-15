@@ -310,7 +310,7 @@ namespace frogger.Jueguito
             // dibuja la franja negra en la parte superior
             _spriteBatch.Draw(pixel, new Rectangle(0, 0, ValoresConstantes.AnchoVentana, ValoresConstantes.AltoHud), Color.Black);
 
-            _spriteBatch.DrawString(fuente, "Vidas: " + vidas + "     Nivel: " + nivel + "/" + ValoresConstantes.EtapaMaxima, new Vector2(15, 9), Color.White);
+            _spriteBatch.DrawString(fuente, "puntaje: " + puntaje + "    Vidas: " + vidas + "     Nivel: " + nivel + "/" + ValoresConstantes.EtapaMaxima, new Vector2(15, 9), Color.White);
         }
 
         void CrearCarriles()

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("frogger")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+24ab0e1a53a1c7502550687915abcbb9bdb399ae")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4bb972cf1c7767de0153e400afe48b5425343429")]
 [assembly: System.Reflection.AssemblyProductAttribute("frogger")]
 [assembly: System.Reflection.AssemblyTitleAttribute("frogger")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

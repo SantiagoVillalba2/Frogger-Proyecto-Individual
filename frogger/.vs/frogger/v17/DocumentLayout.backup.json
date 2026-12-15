@@ -7,6 +7,14 @@
       "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\jueguito\\game1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\redes-20\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\jueguito\\mapa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\jueguito\\mapa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\redes-20\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\jueguito\\valoresconstantes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\jueguito\\valoresconstantes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\redes-20\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\basededatos\\guardadodatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\basededatos\\guardadodatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -19,16 +27,8 @@
       "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\frogger.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\redes-20\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\jueguito\\mapa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\jueguito\\mapa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\redes-20\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\usuario\\rana.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\usuario\\rana.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|c:\\users\\redes-20\\desktop\\frogger-proyecto-individual\\frogger\\frogger\\jueguito\\valoresconstantes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4E54BC07-35A9-452A-9EB4-972CAA71AE3B}|frogger\\frogger.csproj|solutionrelative:frogger\\jueguito\\valoresconstantes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -46,7 +46,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "OrdenamientoSeleccion.cs",
               "DocumentMoniker": "C:\\Users\\Redes-20\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Ordenamiento\\OrdenamientoSeleccion.cs",
               "RelativeDocumentMoniker": "frogger\\Ordenamiento\\OrdenamientoSeleccion.cs",
@@ -54,25 +54,23 @@
               "RelativeToolTip": "frogger\\Ordenamiento\\OrdenamientoSeleccion.cs",
               "ViewState": "AgIAAAsAAAAAAAAAAAAQwBoAAABKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-14T21:46:56.875Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T21:46:56.875Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "frogger",
+              "DocumentIndex": 5,
+              "Title": "frogger.csproj",
               "DocumentMoniker": "C:\\Users\\Redes-20\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj",
               "RelativeDocumentMoniker": "frogger\\frogger.csproj",
               "ToolTip": "C:\\Users\\Redes-20\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\frogger.csproj",
               "RelativeToolTip": "frogger\\frogger.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-12-14T21:46:28.225Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T21:46:28.225Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "Rana.cs",
               "DocumentMoniker": "C:\\Users\\Redes-20\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Usuario\\Rana.cs",
               "RelativeDocumentMoniker": "frogger\\Usuario\\Rana.cs",
@@ -84,38 +82,37 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 2,
               "Title": "ValoresConstantes.cs",
               "DocumentMoniker": "C:\\Users\\Redes-20\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\ValoresConstantes.cs",
               "RelativeDocumentMoniker": "frogger\\Jueguito\\ValoresConstantes.cs",
               "ToolTip": "C:\\Users\\Redes-20\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\ValoresConstantes.cs",
               "RelativeToolTip": "frogger\\Jueguito\\ValoresConstantes.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAgAAAA2AAAAAAAAAA==",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAqwAgAAAA2AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-14T21:26:00.422Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "GuardadoDatos.cs",
               "DocumentMoniker": "C:\\Users\\Redes-20\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\BaseDeDatos\\GuardadoDatos.cs",
               "RelativeDocumentMoniker": "frogger\\BaseDeDatos\\GuardadoDatos.cs",
               "ToolTip": "C:\\Users\\Redes-20\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\BaseDeDatos\\GuardadoDatos.cs",
               "RelativeToolTip": "frogger\\BaseDeDatos\\GuardadoDatos.cs",
-              "ViewState": "AgIAADoAAAAAAAAAAAAQwEcAAAAfAAAAAAAAAA==",
+              "ViewState": "AgIAACsAAAAAAAAAAAAQwEcAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-14T13:53:06.397Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T13:53:06.397Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 1,
               "Title": "Mapa.cs",
               "DocumentMoniker": "C:\\Users\\Redes-20\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\Mapa.cs",
               "RelativeDocumentMoniker": "frogger\\Jueguito\\Mapa.cs",
               "ToolTip": "C:\\Users\\Redes-20\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\Mapa.cs",
               "RelativeToolTip": "frogger\\Jueguito\\Mapa.cs",
-              "ViewState": "AgIAADEAAAAAAAAAAAAcwD8AAAA6AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD8AAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-14T13:51:22.07Z"
             },
@@ -125,9 +122,9 @@
               "Title": "Game1.cs",
               "DocumentMoniker": "C:\\Users\\Redes-20\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\Game1.cs",
               "RelativeDocumentMoniker": "frogger\\Jueguito\\Game1.cs",
-              "ToolTip": "C:\\Users\\Redes-20\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\Game1.cs",
-              "RelativeToolTip": "frogger\\Jueguito\\Game1.cs",
-              "ViewState": "AgIAAJ0BAAAAAAAAAAAuwKgBAAAtAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Redes-20\\Desktop\\Frogger-Proyecto-Individual\\frogger\\frogger\\Jueguito\\Game1.cs*",
+              "RelativeToolTip": "frogger\\Jueguito\\Game1.cs*",
+              "ViewState": "AgIAACABAAAAAAAAAAAmwDgBAABJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T21:18:35.508Z",
               "EditorCaption": ""
